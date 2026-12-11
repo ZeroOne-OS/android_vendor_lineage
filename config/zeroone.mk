@@ -39,6 +39,13 @@ PRODUCT_PRODUCT_PROPERTIES += \
 endif
 endif
 
+# Zero Launcher on every device. packages/apps/Launcher3 is ZeroOne's Launcher3 fork, in which
+# Launcher3QuickStep (what common_mobile.mk installs) is an empty phony and ZeroLauncher is the
+# app: without this, a device that does not inherit zerolauncher.mk itself has no launcher.
+ifneq ($(PRODUCT_TYPE),go)
+$(call inherit-product-if-exists, packages/apps/Launcher3/zerolauncher.mk)
+endif
+
 # ZeroOne Contacts (packages/apps/Contacts) and ZeroOne Gallery (packages/apps/Gallery2); ZeroOne
 # Hub (packages/apps/ZeroOneHub) is built into Settings. Module names ZeroOneContacts / ZeroOneGallery
 # override GoogleContacts / Photos / Glimpse directly so Soong does not drop them transitively.
