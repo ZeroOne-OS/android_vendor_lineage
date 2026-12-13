@@ -5,6 +5,7 @@
 ALARM_PATH := vendor/lineage/prebuilt/common/media/audio/alarms
 NOTIFICATION_PATH := vendor/lineage/prebuilt/common/media/audio/notifications
 RINGTONE_PATH := vendor/lineage/prebuilt/common/media/audio/ringtones
+UI_PATH := vendor/lineage/prebuilt/common/media/audio/ui
 
 # Alarms
 PRODUCT_COPY_FILES += \
@@ -31,3 +32,26 @@ PRODUCT_COPY_FILES += \
     $(RINGTONE_PATH)/Rockin.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ringtones/Rockin.ogg \
     $(RINGTONE_PATH)/Sheep.mp3:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ringtones/Sheep.mp3 \
     $(RINGTONE_PATH)/Yukaay.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ringtones/Yukaay.ogg
+
+# ZeroOne Lock & Unlock UI Sounds
+PRODUCT_COPY_FILES += \
+    $(UI_PATH)/ZeroOne_Lock_Crystal.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Crystal.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Crystal.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Crystal.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Water.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Water.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Water.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Water.ogg \
+    $(UI_PATH)/ZeroOne_Lock_SciFi.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_SciFi.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_SciFi.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_SciFi.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Mech.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Mech.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Mech.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Mech.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Zen.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Zen.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Zen.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Zen.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Glass.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Glass.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Glass.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Glass.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Bubble.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Bubble.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Bubble.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Bubble.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Digital.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Digital.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Digital.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Digital.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Wood.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Wood.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Wood.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Wood.ogg \
+    $(UI_PATH)/ZeroOne_Lock_Cyber.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Lock_Cyber.ogg \
+    $(UI_PATH)/ZeroOne_Unlock_Cyber.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/ZeroOne_Unlock_Cyber.ogg
