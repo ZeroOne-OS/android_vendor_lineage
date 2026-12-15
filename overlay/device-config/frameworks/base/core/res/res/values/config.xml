@@ -131,9 +131,9 @@
         <item>device_personalization_services/Translate__enable_dictionary_langid_detection=false</item>
         <item>device_personalization_services/Translate__enable_opmv4_service=true</item>
         <item>device_personalization_services/Translate__enable_settings_backup_restore=false</item>
-        <item>device_personalization_services/Translate__enable_setup_wizard_dialog_v2=false</item>
-        <item>device_personalization_services/Translate__enable_spa_setting=false</item>
-        <item>device_personalization_services/Translate__enable_translate_kit_api_migration=false</item>
+        <item>device_personalization_services/Translate__enable_setup_wizard_dialog_v2=true</item>
+        <item>device_personalization_services/Translate__enable_spa_setting=true</item>
+        <item>device_personalization_services/Translate__enable_translate_kit_api_migration=true</item>
         <item>device_personalization_services/Translate__interpreter_source_languages=de,en,ja,es,fr,it</item>
         <item>device_personalization_services/Translate__interpreter_target_languages=de,en,ja,es,fr,it</item>
         <item>device_personalization_services/Translate__replace_auto_translate_copied_text_enabled=false</item>
@@ -148,7 +148,7 @@
         <item>device_personalization_services/Captions__allow_voip_call_without_audio_recording=true</item>
         <item>device_personalization_services/Captions__available_for_download=en-US;en-GB;en-CA;en-IE;en-AU;en-SG;en-IN;fr-FR;fr-CA;fr-BE;fr-CH;it-IT;it-CH;de-DE;de-AT;de-BE;de-CH;ja-JP;es-ES;es-US;cmn-Hant-TW;hi-IN;pt-BR;tr-TR;pl-PL;cmn-Hans-CN;ko-KR;ru-RU;vi-VN</item>
         <item>device_personalization_services/Captions__disable_prod=false</item>
-        <item>device_personalization_services/Captions__enable=false</item>
+        <item>device_personalization_services/Captions__enable=true</item>
         <item>device_personalization_services/Captions__enable_activation_boost=true</item>
         <item>device_personalization_services/Captions__enable_adaptive_box_width=true</item>
         <item>device_personalization_services/Captions__enable_augmented_modality=true</item>
@@ -162,7 +162,7 @@
         <item>device_personalization_services/Captions__enable_new_model_version_advanced_2023=true</item>
         <item>device_personalization_services/Captions__enable_one_caption_experiment=false</item>
         <item>device_personalization_services/Captions__enable_punctuations=true</item>
-        <item>device_personalization_services/Captions__enable_setting_page=false</item>
+        <item>device_personalization_services/Captions__enable_setting_page=true</item>
         <item>device_personalization_services/Captions__enable_survey=false</item>
         <item>device_personalization_services/Captions__enable_text_transform=true</item>
         <item>device_personalization_services/Captions__enable_westworld_logging=false</item>
