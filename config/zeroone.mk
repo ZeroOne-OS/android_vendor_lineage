@@ -127,3 +127,73 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.zeroone.reverse_charging.off_value=$(or $(TARGET_REVERSE_CHARGING_DISABLE_VALUE),0)
 endif
 endif
+
+# Device maintainer name shown in Settings > About phone.
+# Optional alternative to overlaying zeroone_maintainer in SettingsOverlay (RRO takes precedence
+# when both are set). Set ZEROONE_MAINTAINER := YourName before inheriting common*.mk.
+ifneq ($(ZEROONE_MAINTAINER),)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.maintainer=$(ZEROONE_MAINTAINER)
+endif
+
+# Qualcomm BoostFramework (perfd + QPerformance / UxPerformance in PRODUCT_BOOT_JARS).
+# Optional alternative to overlaying config_supportsBoostFramework=true in FrameworkOverlay.
+# Set IS_DEVICE_SUPPORT_BOOST_FRAMEWORK := true before inheriting common*.mk.
+IS_DEVICE_SUPPORT_BOOST_FRAMEWORK ?= false
+ifeq ($(IS_DEVICE_SUPPORT_BOOST_FRAMEWORK),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.boost_framework.supported=true
+endif
+
+# Dual Ambient Light Sensor (front + rear ALS auto-brightness policy).
+# Set IS_DEVICE_SUPPORT_DUAL_ALS := true (before inheriting common*.mk) along with optional:
+#   TARGET_DUAL_ALS_SENSOR_TYPE      (int sensor type e.g. 33171055, or string type e.g.
+#                                     xiaomi.sensor.back_lux; default 33171055)
+#   TARGET_DUAL_ALS_HBM_MIN_LUX      (float lux above which every lux step counts; default 4475,
+#                                     set 0 to disable HBM step bypass)
+#   TARGET_DUAL_ALS_TOUCH_COVER_RECT (portrait physical px "left,top,right,bottom" to ignore
+#                                     landscape finger cover over front ALS; default 0,0,1440,750,
+#                                     set 0,0,0,0 to disable)
+IS_DEVICE_SUPPORT_DUAL_ALS ?= false
+ifeq ($(IS_DEVICE_SUPPORT_DUAL_ALS),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.dual_als.supported=true
+ifneq ($(TARGET_DUAL_ALS_SENSOR_TYPE),)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.dual_als.sensor_type=$(TARGET_DUAL_ALS_SENSOR_TYPE)
+endif
+ifneq ($(TARGET_DUAL_ALS_HBM_MIN_LUX),)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.dual_als.hbm_min_lux=$(TARGET_DUAL_ALS_HBM_MIN_LUX)
+endif
+ifneq ($(TARGET_DUAL_ALS_TOUCH_COVER_RECT),)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.dual_als.touch_cover_rect=$(TARGET_DUAL_ALS_TOUCH_COVER_RECT)
+endif
+endif
+
+# Smooth exponential auto-brightness darkening ramp (slows brief lux dips above 40 nits).
+# Set IS_DEVICE_SUPPORT_SMOOTH_DARKENING := true before inheriting common*.mk.
+IS_DEVICE_SUPPORT_SMOOTH_DARKENING ?= false
+ifeq ($(IS_DEVICE_SUPPORT_SMOOTH_DARKENING),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.display.smooth_darkening=true
+endif
+
+# Block Google Play Store from auto-installing Tensor-only Pixel Camera on non-Google devices
+# (manual GCam mod sideloading remains allowed).
+# Set TARGET_BLOCK_PLAY_GCAM := true before inheriting common*.mk.
+TARGET_BLOCK_PLAY_GCAM ?= false
+ifeq ($(TARGET_BLOCK_PLAY_GCAM),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.block_play_gcam=true
+endif
+
+# Keep the active A2DP offload codec on GAME/MEDIA context switches for offload HALs that
+# fail with -19 when reconfigured mid-stream.
+# Set TARGET_BT_A2DP_KEEP_CODEC_ON_CONTEXT_SWITCH := true before inheriting common*.mk.
+TARGET_BT_A2DP_KEEP_CODEC_ON_CONTEXT_SWITCH ?= false
+ifeq ($(TARGET_BT_A2DP_KEEP_CODEC_ON_CONTEXT_SWITCH),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.a2dp.source.keep_codec_on_context_switch=true
+endif
