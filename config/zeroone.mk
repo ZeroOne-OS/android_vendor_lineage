@@ -53,11 +53,17 @@ endif
 PRODUCT_PACKAGES += \
     ZeroOneContacts \
     ZeroOneGallery \
+    ZeroLog \
+    zerologd \
     ZeroOneIconCapsule \
     ZeroOneIconHyper \
     ZeroOneIconIos \
     ZeroOneIconMatrix \
     ZeroOneIconStealth
+
+# Keep logd's kernel buffer active on user builds too so ZeroLog can stream live kernel logs
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.logd.kernel=true
 
 # Boot animation (bootanimation/zeroone). ZEROONE_BOOTANIMATION := false keeps LineageOS's.
 # ZEROONE_BOOTANIMATION_STYLES lists the extra styles ZeroOne Hub offers; set it to a subset, or
