@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B4"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16951543"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/stallion-cp3a.261005.005-factory-d1d25502.zip"
-readonly image_sha256="d1d2550268de9fd4bfdd4ff0910cc4471fec6ba361506278c25f34f312106675"
+readonly image_url="https://dl.google.com/dl/android/aosp/stallion-cp4a.261205.008.b4-factory-1286adac.zip"
+readonly image_sha256="1286adacf8f289f5f974eddf09220b143a17dce937f51cc6d6ed97c15924a557"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=stallion-user&signed"
+readonly flash_url="https://flash.android.com/build/16951543?target=stallion-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/stallion-ota-cp3a.261005.005-ea830fc8.zip"
-readonly ota_sha256="ea830fc877e7a921aa29896aaca2a725314e4b68801e9b06fa027c5661ff1f04"
+readonly ota_url="https://dl.google.com/dl/android/aosp/stallion-ota-cp4a.261205.008.b4-f2640182.zip"
+readonly ota_sha256="f264018243536f0f72fb8203c55388e21d68c0ff955b0883a97f017715cdc5a8"

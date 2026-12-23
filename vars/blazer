@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B3"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16940461"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/blazer-cp3a.261005.005-factory-cd7d12c2.zip"
-readonly image_sha256="cd7d12c215f7cf1c45d6c77291690bfab1bf360cddd00d557390aed70a3418e3"
+readonly image_url="https://dl.google.com/dl/android/aosp/blazer-cp4a.261205.008.b3-factory-46938c30.zip"
+readonly image_sha256="46938c30ce3bd7f9b2095f97842defe876ea41a80d5040fc3b5a96d7978c6b0a"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=blazer-user&signed"
+readonly flash_url="https://flash.android.com/build/16940461?target=blazer-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/blazer-ota-cp3a.261005.005-fe9fb983.zip"
-readonly ota_sha256="fe9fb9830ed1d579a09840b446607f5830ba47f24ab8a3b7015105583a83068e"
+readonly ota_url="https://dl.google.com/dl/android/aosp/blazer-ota-cp4a.261205.008.b3-99488421.zip"
+readonly ota_sha256="99488421f4be9c6d423752b57dcbe3c5397f17dea58924464dd08e0ee2c1a206"

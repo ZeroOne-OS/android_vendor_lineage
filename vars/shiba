@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B2"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16937301"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/shiba-cp3a.261005.005-factory-4657297d.zip"
-readonly image_sha256="4657297d9948df66b94a2679b0f6ebca77c1b81f39f4fe8d975630337fa06856"
+readonly image_url="https://dl.google.com/dl/android/aosp/shiba-cp4a.261205.008.b2-factory-d6483c3b.zip"
+readonly image_sha256="d6483c3b9f21b55cded803a7e81d09bb5383f89c4eda45e3fa24970f05e41860"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=shiba-user&signed"
+readonly flash_url="https://flash.android.com/build/16937301?target=shiba-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/shiba-ota-cp3a.261005.005-46aba9f8.zip"
-readonly ota_sha256="46aba9f8f735d7e672ecdca95cd8c4f466b531759a8d0417d853a82594b7e55e"
+readonly ota_url="https://dl.google.com/dl/android/aosp/shiba-ota-cp4a.261205.008.b2-a2eabacd.zip"
+readonly ota_sha256="a2eabacde96f098fe99b4443d043de06061d4a5a908c213f24041ed4b97c80e3"

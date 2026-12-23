@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B2"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16937301"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/tokay-cp3a.261005.005-factory-e44505ee.zip"
-readonly image_sha256="e44505eea2ec539be6b510c819ded8aa5f23893357b121a627f8c3e799c368b5"
+readonly image_url="https://dl.google.com/dl/android/aosp/tokay-cp4a.261205.008.b2-factory-47c089b6.zip"
+readonly image_sha256="47c089b6ebfc4892dc94ee47ae16249827688ada5942519b81cc793f4fc6e4b3"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=tokay-user&signed"
+readonly flash_url="https://flash.android.com/build/16937301?target=tokay-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/tokay-ota-cp3a.261005.005-a73f1ce0.zip"
-readonly ota_sha256="a73f1ce001f3d865dc9aea62267b2a929486f209063988b61ba939bae3c6003b"
+readonly ota_url="https://dl.google.com/dl/android/aosp/tokay-ota-cp4a.261205.008.b2-d98f3e0d.zip"
+readonly ota_sha256="d98f3e0d66cb2eb0dc7f4024fea9ad0a2e4fa04a4f4e8a6acaa621e0dbe162a1"

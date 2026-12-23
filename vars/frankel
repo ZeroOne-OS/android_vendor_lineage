@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B3"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16940461"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/frankel-cp3a.261005.005-factory-3721e6ac.zip"
-readonly image_sha256="3721e6accc2e87d851ee7966d794318078ec74c7cc32343daa10968264d6bb62"
+readonly image_url="https://dl.google.com/dl/android/aosp/frankel-cp4a.261205.008.b3-factory-0705902e.zip"
+readonly image_sha256="0705902e807015e82fd3190b17f848419eee19bbb35a293c9b41f8f1a000f74d"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=frankel-user&signed"
+readonly flash_url="https://flash.android.com/build/16940461?target=frankel-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/frankel-ota-cp3a.261005.005-fb1a83f7.zip"
-readonly ota_sha256="fb1a83f79c226e30fe7a7b69d856b4348f2792f43a3d120432b64c16471007a5"
+readonly ota_url="https://dl.google.com/dl/android/aosp/frankel-ota-cp4a.261205.008.b3-8c8f6cd1.zip"
+readonly ota_sha256="8c8f6cd1f9151d3d55ebe94364341f215ba7feab95c27f5889fa7222c289f671"

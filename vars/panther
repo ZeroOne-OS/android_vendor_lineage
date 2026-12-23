@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.002.A1"
+readonly build_id="CP4A.261205.008.B2"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16269273"
+readonly build_number="16937301"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/panther-cp3a.261005.002.a1-factory-857f0cec.zip"
-readonly image_sha256="857f0cec92b68893942b0dbaf44d26e43617be1ab4639b896268260f379555bf"
+readonly image_url="https://dl.google.com/dl/android/aosp/panther-cp4a.261205.008.b2-factory-1d28fc53.zip"
+readonly image_sha256="1d28fc5389274bd6239bf1ce1114f4ea2462452d4dc2350685a16293b5b7d557"
 
-readonly flash_url="https://flash.android.com/build/16269273?target=panther-user&signed"
+readonly flash_url="https://flash.android.com/build/16937301?target=panther-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/panther-ota-cp3a.261005.002.a1-6edb8dc9.zip"
-readonly ota_sha256="6edb8dc965db33ad7e50948cc9c1ae1932fba6928afbb6a371f7a0cad4f78e01"
+readonly ota_url="https://dl.google.com/dl/android/aosp/panther-ota-cp4a.261205.008.b2-90dd3c90.zip"
+readonly ota_sha256="90dd3c905839e7d7c715a2a632e35a00747bf6c23839a6daa700781605784430"

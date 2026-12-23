@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.002.A1"
+readonly build_id="CP4A.261205.008.B2"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16269273"
+readonly build_number="16937301"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/lynx-cp3a.261005.002.a1-factory-4b8f0c7e.zip"
-readonly image_sha256="4b8f0c7eac7bd7e93f2d273c0821c9dc47fb73fb4056bf661bedb0a58e954c75"
+readonly image_url="https://dl.google.com/dl/android/aosp/lynx-cp4a.261205.008.b2-factory-af7f74a7.zip"
+readonly image_sha256="af7f74a77f03e3675eae4c055532abbf3cbedaf3a3b4c2f6e054a833ea6d6d62"
 
-readonly flash_url="https://flash.android.com/build/16269273?target=lynx-user&signed"
+readonly flash_url="https://flash.android.com/build/16937301?target=lynx-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/lynx-ota-cp3a.261005.002.a1-4d362c72.zip"
-readonly ota_sha256="4d362c72c2115466e5dc37a0ad82aec031dff3c92b0b2d260917c6afb0d41a43"
+readonly ota_url="https://dl.google.com/dl/android/aosp/lynx-ota-cp4a.261205.008.b2-6f962a67.zip"
+readonly ota_sha256="6f962a672fbe8d5286114d632492c6bc15a44f9fc25f9871590b1e869847844f"

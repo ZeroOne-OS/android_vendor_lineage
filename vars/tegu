@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B2"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16937301"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/tegu-cp3a.261005.005-factory-6166e73e.zip"
-readonly image_sha256="6166e73ebf50a856e5280bed4b3db26dfddbfe0b1279885b28bde97c0d8498c7"
+readonly image_url="https://dl.google.com/dl/android/aosp/tegu-cp4a.261205.008.b2-factory-c6346aee.zip"
+readonly image_sha256="c6346aee9c5909c687ce5d7e769e1ec3736a988c126dab5d5521bc554fbf4c17"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=tegu-user&signed"
+readonly flash_url="https://flash.android.com/build/16937301?target=tegu-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/tegu-ota-cp3a.261005.005-c83a4af1.zip"
-readonly ota_sha256="c83a4af1946c4bdb4360cd241343f575660a969267edd1ef5cb61460b70c7c72"
+readonly ota_url="https://dl.google.com/dl/android/aosp/tegu-ota-cp4a.261205.008.b2-c7c5790a.zip"
+readonly ota_sha256="c7c5790aff40e3dbb6d51f697effc274565d1a5d60f16b5df89d6ecc93e2d720"

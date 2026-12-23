@@ -2,16 +2,16 @@
 
 # Updated semi-manually via pixel/update-any-var.sh
 
-readonly build_id="CP3A.261005.005"
+readonly build_id="CP4A.261205.008.B2"
 
 # Updated automatically via pixel/update-device-vars.sh
 
-readonly build_number="16271449"
+readonly build_number="16937301"
 
-readonly image_url="https://dl.google.com/dl/android/aosp/comet-cp3a.261005.005-factory-b6a1c90d.zip"
-readonly image_sha256="b6a1c90da0a7714f3ab1e4d3bb7d8c0a4a5e1ee8d138003c79bdde94ffdc3967"
+readonly image_url="https://dl.google.com/dl/android/aosp/comet-cp4a.261205.008.b2-factory-0175f8fb.zip"
+readonly image_sha256="0175f8fb7cd7dbd4be8e90ec118d709b85731b7f5b00ff0462bedd6480020122"
 
-readonly flash_url="https://flash.android.com/build/16271449?target=comet-user&signed"
+readonly flash_url="https://flash.android.com/build/16937301?target=comet-user&signed"
 
-readonly ota_url="https://dl.google.com/dl/android/aosp/comet-ota-cp3a.261005.005-2e87fca0.zip"
-readonly ota_sha256="2e87fca080eb9a69b2af0aa41d422b0b917c84d91ebb44a2f700a00ca8519c16"
+readonly ota_url="https://dl.google.com/dl/android/aosp/comet-ota-cp4a.261205.008.b2-a5069a63.zip"
+readonly ota_sha256="a5069a632c65c508d65f72c4e49adf055a3a0f3e3e47454ea01d243103362546"
