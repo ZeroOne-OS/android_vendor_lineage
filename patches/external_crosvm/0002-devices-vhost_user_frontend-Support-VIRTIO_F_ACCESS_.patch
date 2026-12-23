@@ -1,0 +1,118 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Fakhri Adi Saputra <fakhriadisaputra15@gmail.com>
+Date: Sun, 22 Nov 2026 13:57:00 +0700
+Subject: [PATCH] devices: vhost_user_frontend: Support VIRTIO_F_ACCESS_PLATFORM and isolate swiotlb memory
+
+Crosvm vhost-user backends (such as virtio-snd and virtio-fs) initialize
+their available features with base_features(ProtectionType::Unprotected),
+which omits VIRTIO_F_ACCESS_PLATFORM. When VhostUserFrontend::new() masks
+allow_features with backend_client.get_features(), VIRTIO_F_ACCESS_PLATFORM
+is cleared even for VMs with isolated guest memory (--protected-vm or
+--protected-vm-without-firmware). As a result, guest virtio-snd/virtio-fs
+drivers bypass the restricted-dma-pool (StaticSwiotlbRegion) and place
+virtqueue rings in lent GuestMemoryRegion (VM_MEM_LEND), causing a
+Stage-2/TZ synchronous external abort (SIGBUS BUS_OBJERR) when the
+vhost-user backend reads the ring.
+
+Furthermore, VhostUserFrontend::set_mem_table() previously mapped all
+GuestMemory regions (including lent VM_MEM_LEND regions) into external
+vhost-user backend processes, allowing crash_dump64 to fault in EL1 on
+lent memory if a backend process crashes (b/238324526).
+
+Fix both issues by:
+1. Preserving VIRTIO_F_ACCESS_PLATFORM from base_features in
+   VhostUserFrontend::avail_features so the guest kernel allocates
+   vhost-user virtqueues and DMA buffers from the restricted-dma-pool,
+   while stripping VIRTIO_F_ACCESS_PLATFORM before sending set_features()
+   to the vhost-user backend (matching vhost/worker.rs).
+2. Filtering VhostUserFrontend::set_mem_table() so that when a
+   StaticSwiotlbRegion is present, only shared StaticSwiotlbRegion
+   mappings are exposed to vhost-user backend processes.
+
+Signed-off-by: Fakhri Adi Saputra <fakhriadisaputra15@gmail.com>
+---
+ devices/src/virtio/vhost_user_frontend/mod.rs | 30 +++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/devices/src/virtio/vhost_user_frontend/mod.rs b/devices/src/virtio/vhost_user_frontend/mod.rs
+index e80d755..b20616c 100644
+--- a/devices/src/virtio/vhost_user_frontend/mod.rs
++++ b/devices/src/virtio/vhost_user_frontend/mod.rs
+@@ -29,6 +29,7 @@ use base::SendTube;
+ use base::WorkerThread;
+ use snapshot::AnySnapshot;
+ use vm_memory::GuestMemory;
++use vm_memory::MemoryRegionPurpose;
+ use vmm_vhost::message::VhostUserConfigFlags;
+ use vmm_vhost::message::VhostUserMigrationPhase;
+ use vmm_vhost::message::VhostUserProtocolFeatures;
+@@ -51,6 +52,7 @@ use crate::virtio::Queue;
+ use crate::virtio::SharedMemoryMapper;
+ use crate::virtio::SharedMemoryRegion;
+ use crate::virtio::VirtioDevice;
++use crate::virtio::VIRTIO_F_ACCESS_PLATFORM;
+ use crate::PciAddress;
+ 
+ pub struct VhostUserFrontend {
+@@ -134,8 +136,12 @@ impl VhostUserFrontend {
+         let allow_features = VIRTIO_DEVICE_TYPE_SPECIFIC_FEATURES_MASK
+             | base_features
+             | 1 << VHOST_USER_F_PROTOCOL_FEATURES;
+-        let avail_features =
+-            allow_features & backend_client.get_features().map_err(Error::GetFeatures)?;
++        // Preserve VIRTIO_F_ACCESS_PLATFORM from base_features for VMs with isolated
++        // memory so the guest routes vhost-user DMA through restricted-dma-pool (swiotlb),
++        // even when the vhost-user backend advertises Unprotected base_features.
++        let avail_features = (allow_features
++            & backend_client.get_features().map_err(Error::GetFeatures)?)
++            | (base_features & (1 << VIRTIO_F_ACCESS_PLATFORM));
+         let mut acked_features = 0;
+ 
+         let allow_protocol_features = VhostUserProtocolFeatures::CONFIG
+@@ -238,8 +244,18 @@ impl VhostUserFrontend {
+     }
+ 
+     fn set_mem_table(&mut self, mem: &GuestMemory) -> Result<()> {
++        // When a static swiotlb region is present, guest RAM is isolated (VM_MEM_LEND)
++        // and all virtio DMA uses the shared StaticSwiotlbRegion. Only map the shared
++        // swiotlb region into vhost-user backends so they never hold mappings to lent RAM.
++        let has_static_swiotlb = mem
++            .regions()
++            .any(|r| r.options.purpose == MemoryRegionPurpose::StaticSwiotlbRegion);
+         let regions: Vec<_> = mem
+             .regions()
++            .filter(|region| {
++                !has_static_swiotlb
++                    || region.options.purpose == MemoryRegionPurpose::StaticSwiotlbRegion
++            })
+             .map(|region| VhostUserMemoryRegionInfo {
+                 guest_phys_addr: region.guest_addr.0,
+                 memory_size: region.size as u64,
+@@ -453,8 +469,11 @@ impl VirtioDevice for VhostUserFrontend {
+         queues: BTreeMap<usize, Queue>,
+     ) -> anyhow::Result<()> {
+         if self.last_acked_features != self.acked_features {
++            // Strip VIRTIO_F_ACCESS_PLATFORM before sending to the backend (matching
++            // vhost/worker.rs), as vhost-user backends do not use vhost IOTLB translation.
++            let features = self.acked_features & !(1 << VIRTIO_F_ACCESS_PLATFORM);
+             self.backend_client
+-                .set_features(self.acked_features)
++                .set_features(features)
+                 .map_err(Error::SetFeatures)?;
+             self.last_acked_features = self.acked_features;
+         }
+@@ -661,8 +680,11 @@ impl VirtioDevice for VhostUserFrontend {
+         }
+         self.acked_features = device_state.acked_features;
+         if self.last_acked_features != self.acked_features {
++            // Strip VIRTIO_F_ACCESS_PLATFORM before sending to the backend (matching
++            // vhost/worker.rs), as vhost-user backends do not use vhost IOTLB translation.
++            let features = self.acked_features & !(1 << VIRTIO_F_ACCESS_PLATFORM);
+             self.backend_client
+-                .set_features(self.acked_features)
++                .set_features(features)
+                 .map_err(Error::SetFeatures)?;
+             self.last_acked_features = self.acked_features;
+         }
+-- 
+2.47.3
