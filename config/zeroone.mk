@@ -61,6 +61,17 @@ PRODUCT_PACKAGES += \
     ZeroOneIconMatrix \
     ZeroOneIconStealth
 
+# Compile the apps one uses every day, as SystemUI and the launcher are. Without a profile they
+# are only verified, and every install of the ROM starts them in the interpreter again: the first
+# scrolls through Settings and ZeroOne Hub stutter until the runtime has compiled what it needs.
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Dialer \
+    messaging \
+    Settings \
+    Updater \
+    ZeroOneContacts \
+    ZeroOneGallery
+
 # Keep logd's kernel buffer active on user builds too so ZeroLog can stream live kernel logs
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.logd.kernel=true
