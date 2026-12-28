@@ -162,6 +162,16 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.zeroone.boost_framework.supported=true
 endif
 
+# Launcher animations that are drawn from start to end when frames come late, instead of skipping
+# what was in between (ZeroOne Hub > System animations > Apps). They take longer for it, so this is
+# for slow phones. Shows the switch, which is off until the user turns it on.
+# Set IS_DEVICE_SUPPORT_FULL_LAUNCHER_ANIMATIONS := true before inheriting common*.mk.
+IS_DEVICE_SUPPORT_FULL_LAUNCHER_ANIMATIONS ?= false
+ifeq ($(IS_DEVICE_SUPPORT_FULL_LAUNCHER_ANIMATIONS),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.full_launcher_animations.supported=true
+endif
+
 # Dual Ambient Light Sensor (front + rear ALS auto-brightness policy).
 # Set IS_DEVICE_SUPPORT_DUAL_ALS := true (before inheriting common*.mk) along with optional:
 #   TARGET_DUAL_ALS_SENSOR_TYPE      (int sensor type e.g. 33171055, or string type e.g.
