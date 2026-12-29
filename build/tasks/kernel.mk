@@ -408,6 +408,14 @@ define build-image-kernel-modules-lineage
         exit 1; \
     fi; \
     if [ -n "$(7)" ]; then \
+        while read -r FILE; do \
+            case "$$FILE" in \
+                (lib/modules/*.ko|lib/modules/*modules.alias|lib/modules/*modules.dep|lib/modules/*modules.load|lib/modules/*modules.softdep) \
+                    [ -e "$(2)/$$FILE" ] || continue ;; \
+            esac; \
+            echo "$$FILE"; \
+        done < "$(7)" > "$(7).tmp"; \
+        mv "$(7).tmp" "$(7)"; \
         echo lib/modules$(6)/modules.alias >> "$(7)"; \
         echo lib/modules$(6)/modules.dep >> "$(7)"; \
         if [ ! -z "$(5)" ]; then echo lib/modules$(6)/modules.load >> "$(7)"; fi; \
