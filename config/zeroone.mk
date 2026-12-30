@@ -61,7 +61,8 @@ PRODUCT_PACKAGES += \
     ZeroOneIconHyper \
     ZeroOneIconIos \
     ZeroOneIconMatrix \
-    ZeroOneIconStealth
+    ZeroOneIconStealth \
+    ZeroOneWallpapers
 
 # Compile the apps one uses every day, as SystemUI and the launcher are. Without a profile they
 # are only verified, and every install of the ROM starts them in the interpreter again: the first
