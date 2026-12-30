@@ -50,7 +50,9 @@ endif
 # Hub (packages/apps/ZeroOneHub) is built into Settings. Module names ZeroOneContacts / ZeroOneGallery
 # override GoogleContacts / Photos / Glimpse directly so Soong does not drop them transitively.
 # Plus 5 built-in ZeroOne status bar icon packs (loaded by ThemeEngineManagerService).
+# zeroone-sdk-overlays (zeroone-sdk/overlays) has the icon packs and the overlays for the notch.
 PRODUCT_PACKAGES += \
+    zeroone-sdk-overlays \
     ZeroOneContacts \
     ZeroOneGallery \
     ZeroLog \
