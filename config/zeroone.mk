@@ -199,7 +199,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
 endif
 endif
 
-# Smooth exponential auto-brightness darkening ramp (slows brief lux dips above 40 nits).
+# Smooth auto-brightness ramps in both directions (4 s up, slower down, so brief lux dips barely show).
 # Set IS_DEVICE_SUPPORT_SMOOTH_DARKENING := true before inheriting common*.mk.
 IS_DEVICE_SUPPORT_SMOOTH_DARKENING ?= false
 ifeq ($(IS_DEVICE_SUPPORT_SMOOTH_DARKENING),true)
