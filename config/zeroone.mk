@@ -148,6 +148,15 @@ PRODUCT_PRODUCT_PROPERTIES += \
 endif
 endif
 
+# HD voice for Bluetooth calls (Settings > Bluetooth): LC3 and aptX Voice, both 32 kHz.
+# Set IS_DEVICE_SUPPORT_BLUETOOTH_HD_CALLS := true before inheriting common*.mk, only when the audio
+# HAL takes bt_lc3_swb and bt_swb and the ACDB data has both codecs for SCO.
+IS_DEVICE_SUPPORT_BLUETOOTH_HD_CALLS ?= false
+ifeq ($(IS_DEVICE_SUPPORT_BLUETOOTH_HD_CALLS),true)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.zeroone.bluetooth_hd_calls.supported=true
+endif
+
 # Device maintainer name shown in Settings > About phone.
 # Optional alternative to overlaying zeroone_maintainer in SettingsOverlay (RRO takes precedence
 # when both are set). Set ZEROONE_MAINTAINER := YourName before inheriting common*.mk.
