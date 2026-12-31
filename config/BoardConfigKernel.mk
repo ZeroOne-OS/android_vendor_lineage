@@ -123,7 +123,8 @@ ifeq ($(TARGET_KERNEL_UNSAFE_DDK_HEADERS),true)
 endif
 
 # Add back threads, ninja cuts this to $(getconf _NPROCESSORS_ONLN)/2
-KERNEL_MAKE_FLAGS += -j$(shell getconf _NPROCESSORS_ONLN)
+# ZEROONE_KERNEL_JOBS in the environment sets a lower number, for accounts with a RAM or CPU limit.
+KERNEL_MAKE_FLAGS += -j$(if $(ZEROONE_KERNEL_JOBS),$(ZEROONE_KERNEL_JOBS),$(shell getconf _NPROCESSORS_ONLN))
 
 TOOLS_PATH_OVERRIDE := \
     HIP_PATH=none PERL5LIB=$(BUILD_TOP)/prebuilts/tools-lineage/common/perl-base
