@@ -2,6 +2,7 @@ PATH_OVERRIDE_SOONG := $(shell echo $(TOOLS_PATH_OVERRIDE))
 
 # Add variables that we wish to make available to soong here.
 EXPORT_TO_SOONG := \
+    INLINE_KERNEL_BUILDING \
     KERNEL_ARCH \
     KERNEL_BUILD_OUT_PREFIX \
     KERNEL_CROSS_COMPILE \
@@ -48,6 +49,9 @@ lineage_charger_density := $(strip \
 else ifneq (,$(filter mdpi hdpi xhdpi xxhdpi xxxhdpi,$(PRODUCT_AAPT_PREF_CONFIG)))
 # If PRODUCT_AAPT_PREF_CONFIG includes a dpi bucket, then use that value.
 lineage_charger_density := $(PRODUCT_AAPT_PREF_CONFIG)
+endif
+ifeq ($(TARGET_CHARGER_MONOCHROME),true)
+lineage_charger_density := mono
 endif
 $(call soong_config_set,lineage_charger,density,$(lineage_charger_density))
 
