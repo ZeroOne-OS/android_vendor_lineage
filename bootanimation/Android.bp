@@ -51,6 +51,10 @@ prebuilt_media {
     name: "bootanimation.zip",
     src: ":gen-bootanimation.zip",
     product_specific: true,
+    enabled: select(soong_config_variable("lineage_bootanimation", "use_zeroone"), {
+        "false": true,
+        default: false,
+    }),
 }
 
 install_symlink {
@@ -58,4 +62,8 @@ install_symlink {
     product_specific: true,
     installed_location: "media/bootanimation-dark.zip",
     symlink_target: "bootanimation.zip",
+    enabled: select(soong_config_variable("lineage_bootanimation", "use_zeroone"), {
+        "false": true,
+        default: false,
+    }),
 }

@@ -16,3 +16,12 @@ prebuilt_addon_d {
     name: "50-lineage.sh",
     src: "bin/50-lineage.sh",
 }
+
+// Pixel GMS ships libpowerstatshaldataprovider.so linked against libprotobuf-cpp-lite-6.33.5.so,
+// while QPR2 builds protobuf 6.33.5 as libprotobuf-cpp-lite-6.33.5-absl20260526.so.
+install_symlink {
+    name: "libprotobuf-cpp-lite-6.33.5_symlink",
+    system_ext_specific: true,
+    installed_location: "lib64/libprotobuf-cpp-lite-6.33.5.so",
+    symlink_target: "/system/lib64/libprotobuf-cpp-lite-6.33.5-absl20260526.so",
+}

@@ -40,8 +40,10 @@ $$(LOCAL_BUILT_MODULE): $(3) $(LOCAL_PATH)/fit_bootanimation.py
 	$$(hide) python3 $$(PRIVATE_SCRIPT) $$< $$@ $$(PRIVATE_WIDTH) $$(PRIVATE_HEIGHT)
 endef
 
+ifneq ($(ZEROONE_BOOTANIMATION),false)
 $(eval $(call zeroone-bootanimation-module,zeroone_bootanimation,bootanimation.zip,$(LOCAL_PATH)/bootanimation.zip))
 $(eval $(call zeroone-bootanimation-module,zeroone_bootanimation_dark,bootanimation-dark.zip,$(LOCAL_PATH)/bootanimation-dark.zip))
+endif
 
 # $(1): style name: zeroone_bootanimation_<style> and its _dark twin
 define zeroone-bootanimation-style

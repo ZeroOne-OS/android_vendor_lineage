@@ -18,6 +18,7 @@ WITH_GMS_COMMS_SUITE := false
 DONT_DEXPREOPT_PREBUILTS := true
 $(call inherit-product, vendor/pixel/gms/products/gms.mk)
 PRODUCT_PACKAGES += \
+    libprotobuf-cpp-lite-6.33.5_symlink \
     ZeroOneDialerFrameworkOverlay \
     ZeroOneDialerTelecomOverlay \
     ZeroOneDialerTeleServiceOverlay \
