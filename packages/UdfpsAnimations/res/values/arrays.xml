@@ -55,6 +55,9 @@
         <item>udfps_rog_pulsar_recognizing_anim</item>
         <item>udfps_rog_supernova_recognizing_anim</item>
         <item>kgd_fingerprint_element_anim</item>
+        <item>bubble</item>
+        <item>stardust</item>
+        <item>breathing</item>
     </string-array>
 
     <string-array translatable="false" name="udfps_animation_previews">
@@ -96,6 +99,9 @@
         <item>asus_udfps_anim_2_35</item>
         <item>asus_udfps_anim_3_25</item>
         <item>kgd_fingerprint_element_22</item>
+        <item>bubble_anim_18</item>
+        <item>stardust_anim_14</item>
+        <item>breathing_anim_8</item>
     </string-array>
 
     <string-array translatable="false" name="udfps_animation_titles">
@@ -137,6 +143,9 @@
         <item>Pulsar</item>
         <item>Supernova</item>
         <item>Genshin</item>
+        <item>Bubble</item>
+        <item>Stardust</item>
+        <item>Breathing</item>
     </string-array>
 
 </resources>
